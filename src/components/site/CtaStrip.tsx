@@ -6,7 +6,7 @@ import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 /** Simple closing call-to-action strip. Division pages pass their own title and quote link. */
 export function CtaStrip({
   title = "Have a project or a supply need?",
-  text = "Tell us what you need and our team will reply within one business day.",
+  text = "Tell us what you need and our team will get back to you promptly.",
   href = "/contact#quote",
   label = "Request a Quote",
 }: {

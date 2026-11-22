@@ -95,7 +95,7 @@ export const company = {
 
 export const aboutText = {
   intro:
-    "Munasad Crestpoint Limited is a dynamic, forward-looking Nigerian enterprise registered with the Corporate Affairs Commission. It was established to be a reliable, ethical and efficient bridge between quality international products and the Nigerian and West African markets, and has grown into building construction, road construction, design & survey, mining support and solar energy.",
+    "Munasad Crestpoint Limited is a dynamic, forward-looking Nigerian enterprise registered with the Corporate Affairs Commission. It was established to be a reliable, ethical and efficient bridge between quality international products and the Nigerian and West African markets, and also delivers building construction, road construction, design & survey, mining support and solar energy solutions.",
   name: "The name reflects the founders' ambition to reach the “crest” — the highest point of excellence and reliability — while staying grounded in practical, results-oriented work.",
   vision:
     "To become Nigeria's leading and most trusted indigenous company in the importation, exportation and supply of quality goods, and in construction, infrastructure and energy — recognised for quality, safety, authenticity, reliable delivery and unwavering integrity.",
@@ -161,11 +161,11 @@ export const coreValues: CoreValue[] = [
       "We listen first, then tailor product mixes, delivery schedules and project solutions to what each customer actually needs.",
   },
   {
-    name: "Innovation & Sustainability",
+    name: "Innovation, Adaptability & Sustainability",
     icon: Leaf,
     short: "Smarter methods, cleaner energy.",
     description:
-      "We embrace better technology and cleaner energy — from digital inventory systems to solar solutions — and act responsibly toward the environment.",
+      "Markets and requirements change, so we stay curious and adaptable — exploring new products, suppliers and better processes — while embracing environmentally responsible methods, from efficient construction practices to solar energy.",
   },
   {
     name: "Partnership",
@@ -199,39 +199,38 @@ export const leadership: Leader[] = [
   {
     name: "Nassir Mamman Nassir",
     title: "Director",
-    bio: "Nassir contributes to the strategic direction, operational oversight and growth of the company. He brings a solid foundation in business management to support Munasad Crestpoint's mission of delivering reliable, high-quality products — including beverages, confectionery, fashion accessories and general merchandise — to retailers, wholesalers and institutional buyers across Nigeria and the wider region.",
+    bio: "Nassir Mamman Nassir holds a B.Sc. in Business Administration. He contributes to the strategic direction, operational oversight and overall growth of the company — supporting the delivery of reliable, high-quality products (beverages, confectionery, fashion accessories and general merchandise) to retailers, wholesalers and institutional buyers across Nigeria and the wider region, and the effective management of construction, infrastructure and energy projects.",
     photo: "/images/leadership/nassir-mamman-nassir.jpg",
   },
   {
     name: "Sadiq Mamman Nassir",
     title: "Director",
-    bio: "Sadiq oversees the technology and digital systems that support efficient operations, inventory management, logistics coordination and customer service. His IT background strengthens Munasad Crestpoint's ability to maintain reliable processes and deliver consistent value across its product range.",
+    bio: "Sadiq Mamman Nassir brings expertise in Information Technology. He oversees the technology and digital systems that support efficient operations — inventory management, project planning and documentation, logistics coordination, customer service and communication across the company — strengthening its ability to maintain reliable processes and deliver consistent value.",
     photo: "/images/leadership/sadiq-mamman-nassir.jpg",
   },
   {
     name: "Kabir Mamman Nassir",
     title: "Director",
-    bio: "Kabir focuses on commercial strategy, business development and market expansion. He leads efforts to strengthen relationships with key retailers, wholesalers and institutional buyers, identify new distribution opportunities, and grow the company's presence across Nigeria and the wider West African region. His role centres on driving sales performance, negotiating strategic partnerships, and ensuring the product portfolio reaches the right markets efficiently and profitably.",
+    bio: "Kabir Mamman Nassir has a background in Business Administration. He focuses on commercial strategy, business development and market expansion — strengthening relationships with retailers, wholesalers, institutional buyers and project clients, identifying new distribution and project opportunities, and growing the company's presence across Nigeria and the wider West African region. His role centres on driving sales performance, negotiating strategic partnerships and ensuring the company's products and services reach the right markets efficiently and profitably.",
     photo: "/images/leadership/kabir-mamman-nassir.jpg",
   },
 ];
 
 /**
- * Count-up stats on the home page. Edit values here.
- * TODO: confirm "states served" and "ECOWAS markets" figures with the client.
+ * Stats on the home page — every figure is taken from the company profiles. Edit values here.
  */
 export const stats = [
   { value: 3, suffix: "", label: "Offices — Abuja, Kano, Kaduna" },
   { value: 7, suffix: "", label: "Divisions across Trade & Build" },
-  { value: 36, suffix: "", label: "States served" },
-  { value: 15, suffix: "", label: "ECOWAS markets reached" },
+  { value: 6, suffix: "", label: "Board members & directors" },
+  { value: 9, suffix: "+", label: "Agro commodities for export" },
 ];
 
 export const trustPoints = [
   `CAC Registered (${company.rcNumber})`,
   "Offices in Abuja, Kano & Kaduna",
   "Tax Compliant",
-  "Serving Nigeria & ECOWAS",
+  "Serving Nigeria & West Africa",
 ];
 
 export const compliancePoints = [
@@ -243,7 +242,7 @@ export const compliancePoints = [
   {
     title: "Systematic quality control",
     description:
-      "Inspection at sourcing, receipt and delivery for goods; stage-by-stage checks and testing on construction sites.",
+      "Supplier vetting and inspection of goods on arrival; materials inspected, workmanship supervised and works checked against specifications before handover.",
   },
   {
     title: "Health & safety on every site",

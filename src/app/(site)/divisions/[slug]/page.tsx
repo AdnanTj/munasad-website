@@ -165,7 +165,7 @@ export default async function DivisionPage({ params }: PageProps<"/divisions/[sl
 
       <CtaStrip
         title={`Request a quote for ${d.name}`}
-        text="Tell us what you need — quantities, location and timeline — and we'll reply within one business day."
+        text="Tell us what you need — quantities, location and timeline — and our team will get back to you promptly."
         href={quoteHref}
       />
     </>

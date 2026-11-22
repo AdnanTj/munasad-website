@@ -230,30 +230,31 @@ export const divisions: Division[] = [
     group: "trade",
     enabled: true,
     tagline: "From Nigerian Soil to Global Markets",
-    summary: "Sourcing, processing support and export of Nigerian agricultural commodities.",
+    summary: "Sourcing and export of Nigerian agricultural commodities.",
     heroImage: img("agriculture", "hero.jpg"),
-    // TODO: confirm with client whether they farm, aggregate, export, or all three
+    // Source: company profile — §5.2 Exportation of Goods and the Products pages (labelled items).
     intro: [
-      "Nigeria produces some of the world's finest agricultural commodities. We source from trusted growers and aggregators, support cleaning, sorting and processing, and export to buyers across the region and beyond.",
-      "Every consignment is graded, documented and prepared to meet the quality and phytosanitary requirements of the destination market.",
+      "Alongside importation, we export Nigerian-origin goods to buyers in regional and international markets. Our agricultural range includes gum arabic, cashew nut, shea nut, ginger, tiger nut, hibiscus flower, chilli pepper, rice and stone flower.",
+      "We identify overseas buyers, prepare the export documentation and coordinate inland and international logistics — complying with both Nigerian export regulations and the import requirements of the destination country.",
     ],
     offerings: [
       {
         title: "Commodity Sourcing",
-        description: "Direct relationships with growers and aggregators across Northern Nigeria.",
-      },
-      {
-        title: "Processing Support",
-        description: "Cleaning, sorting, grading and bagging to buyer specification.",
-      },
-      {
-        title: "Export Documentation",
         description:
-          "Phytosanitary certificates, certificates of origin and export permits handled for you.",
+          "Quality Nigerian agricultural commodities sourced for specific regional and international demand.",
       },
       {
-        title: "Logistics to Port",
-        description: "Warehousing, containerisation and haulage to the port of export.",
+        title: "Buyer Identification",
+        description: "Connecting Nigerian produce with overseas and regional buyers.",
+      },
+      {
+        title: "Export Documentation & Compliance",
+        description:
+          "Export documents prepared, meeting Nigerian export regulations and the destination country's import requirements.",
+      },
+      {
+        title: "Export Logistics",
+        description: "Coordination of inland transport and international shipping to the buyer.",
       },
     ],
     productsTitle: "Commodities",
@@ -267,7 +268,7 @@ export const divisions: Division[] = [
       { name: "Chilli Pepper", origin: "Nigeria", image: img("agriculture", "chilli-pepper.jpg") },
       { name: "Rice", origin: "Nigeria", image: img("agriculture", "rice.jpg") },
       { name: "Stone Flower", origin: "Nigeria", image: img("agriculture", "stone-flower.jpg") },
-      { name: "White Sorghum", origin: "Nigeria", image: img("agriculture", "white-sorghum.jpg") },
+      // Pictured on the profile's Products page but not labelled there — names identified from the photos.
       { name: "Sesame Seeds", origin: "Nigeria", image: img("agriculture", "sesame.jpg") },
       { name: "Groundnut", origin: "Nigeria", image: img("agriculture", "groundnut.jpg") },
       {
@@ -276,29 +277,30 @@ export const divisions: Division[] = [
         image: img("agriculture", "black-eyed-beans.jpg"),
       },
       { name: "Soya Beans", origin: "Nigeria", image: img("agriculture", "soya-beans.jpg") },
-      { name: "Locust Beans", origin: "Nigeria", image: img("agriculture", "locust-beans.jpg") },
     ],
     process: [
       {
         title: "Source",
-        description: "Bought from trusted growers and aggregators across the North.",
+        description: "Quality Nigerian commodities sourced to the buyer's requirements.",
       },
       {
-        title: "Process",
-        description: "Cleaned, sorted, graded and bagged to buyer specification.",
+        title: "Check",
+        description: "Goods checked for condition, quantity and conformity with the order.",
       },
-      { title: "Certify", description: "Phytosanitary, origin and export permits secured." },
-      { title: "Ship", description: "Containerised and hauled to the port of export." },
-      { title: "Deliver", description: "Landed with the buyer, fully documented." },
+      {
+        title: "Document",
+        description: "Export documentation prepared to Nigerian and destination rules.",
+      },
+      { title: "Ship", description: "Inland transport and international shipping coordinated." },
+      { title: "Deliver", description: "Delivered to the buyer, fully documented." },
     ],
     whoWeServe: [
-      "International commodity buyers",
-      "Food & beverage processors",
-      "Cosmetics manufacturers",
-      "Local wholesalers",
+      "International buyers",
+      "Regional buyers across West Africa",
+      "Wholesale distributors",
     ],
     seoDescription:
-      "Export of Nigerian agricultural commodities: gum arabic, cashew, shea nut, sesame, groundnut, sorghum, soya beans, ginger, tiger nut, hibiscus, chilli pepper, rice and more.",
+      "Export of Nigerian agricultural commodities: gum arabic, cashew nut, shea nut, ginger, tiger nut, hibiscus flower, chilli pepper, rice, stone flower, sesame, groundnut and more.",
   },
   {
     slug: "accessories",
@@ -311,21 +313,23 @@ export const divisions: Division[] = [
     summary: "Authentic phone accessories, watches, shoes and bags at fair prices.",
     heroImage: img("accessories", "hero.jpg"),
     intro: [
-      "We supply phone accessories, watches, shoes and bags to retailers and resellers. Authenticity and reliability come before chasing the lowest price — our customers' reputations depend on products that work and last.",
+      "We import and supply phone accessories, watches, shoes and bags to retailers and wholesalers across Nigeria. Authenticity and functional reliability come before the lowest possible price — our customers' reputations depend on products that work and last.",
     ],
     offerings: [
       {
         title: "Phone Accessories",
         description:
-          "Chargers, cables, cases, screen protectors, power banks, earbuds, headphones, Bluetooth speakers and phone stands.",
+          "Chargers, cables, protective cases, screen protectors, power banks and related gadgets such as earbuds and speakers.",
       },
       {
         title: "Watches",
-        description: "Affordable to mid-range watches for men and women.",
+        description:
+          "Affordable fashion watches to mid-range models that balance design, function and price.",
       },
       {
         title: "Shoes",
-        description: "Men's, women's and children's — casual, formal, lifestyle and sandals.",
+        description:
+          "Men's, women's and children's shoes across casual, formal and lifestyle styles.",
       },
       {
         title: "Bags",
@@ -344,10 +348,9 @@ export const divisions: Division[] = [
       { name: "Bags", image: img("accessories", "bags.jpg") },
     ],
     whoWeServe: [
-      "Phone & gadget shops",
-      "Fashion retailers",
-      "Online resellers",
-      "Corporate gifting",
+      "Phone & gadget retailers",
+      "Fashion & footwear retailers",
+      "Wholesale distributors",
     ],
     seoDescription:
       "Wholesale phone accessories, watches, shoes and bags in Nigeria — authentic products from a reliable supplier.",
@@ -396,16 +399,19 @@ export const divisions: Division[] = [
           "Structural works, masonry, concrete and finishing",
           "Renovations, extensions and rehabilitation",
           "Project management, site supervision and quality control",
+          "Coordination with consultants, statutory authorities and other stakeholders",
         ],
       },
       {
         title: "Road Construction",
-        description: "Durable roads and drainage that connect communities.",
+        description:
+          "Access roads, feeder roads and township roads — durable, safe and fit for purpose.",
         items: [
           "Earthworks, grading and compaction",
           "Flexible and rigid pavement",
           "Drainage systems and culverts",
           "Road rehabilitation and maintenance",
+          "Associated civil engineering works",
         ],
       },
       {
@@ -479,12 +485,7 @@ export const divisions: Division[] = [
       { name: "Site survey", image: img("mining", "survey.jpg") },
       { name: "Camp facilities", image: img("mining", "camp.jpg") },
     ],
-    whoWeServe: [
-      "Mining operators",
-      "Mineral title holders",
-      "Exploration companies",
-      "Government & regulators",
-    ],
+    whoWeServe: ["Mining operators", "Government & regulators"],
     seoDescription:
       "Mining support services in Nigeria: site preparation, access roads, earthworks, survey and layout, and mining camp construction.",
   },
@@ -521,7 +522,7 @@ export const divisions: Division[] = [
       },
       {
         title: "Commissioning & After-Sales",
-        description: "Testing, commissioning, maintenance and responsive after-sales support.",
+        description: "System commissioning, testing and after-sales support.",
       },
     ],
     productsTitle: "Products",

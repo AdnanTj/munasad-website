@@ -76,7 +76,7 @@ export function QuoteForm({
         <CheckCircle2 className="text-navy mx-auto h-12 w-12" strokeWidth={1.5} aria-hidden />
         <h3 className="mt-5 text-2xl">Thank you — we&apos;ve received your request</h3>
         <p className="text-muted mx-auto mt-3 max-w-md">
-          Our team will get back to you within one business day. Your reference is{" "}
+          Our team will get back to you as soon as possible. Your reference is{" "}
           <strong className="text-navy">{reference}</strong>.
         </p>
         <button
@@ -180,9 +180,7 @@ export function QuoteForm({
           "Send request"
         )}
       </button>
-      <p className="text-muted mt-3 text-sm">
-        We reply within one business day. Your details are only used to answer your request.
-      </p>
+      <p className="text-muted mt-3 text-sm">Your details are only used to answer your request.</p>
     </form>
   );
 }

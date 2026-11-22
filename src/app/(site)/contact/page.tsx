@@ -27,7 +27,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         breadcrumbs={[{ name: "Contact" }]}
         eyebrow="Contact"
         title="Let's talk about what you need"
-        text="Send us a request below, call, or chat on WhatsApp — we reply within one business day."
+        text="Send us a request below, call, or chat on WhatsApp — our team will get back to you promptly."
       />
 
       <section id="quote" className="scroll-mt-20 pb-16 lg:pb-28">
