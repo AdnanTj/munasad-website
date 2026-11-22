@@ -15,7 +15,7 @@
   --color-navy: #13235b; /* primary: headings, header, footer, buttons */
   --color-navy-dark: #0c1840; /* primary hover */
   --color-gold: #f5b800; /* accent — use sparingly */
-  --color-gold-dark: #d9a200;
+  --color-gold-dark: #8f6a00; /* gold for small text on white — passes WCAG AA contrast */
   --color-border: #e5e7eb;
 
   /* Radius */
@@ -47,19 +47,19 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-base leading-[1.7] text-ink antialiased sm:text-[17px];
+    @apply text-ink bg-white font-sans text-base leading-[1.7] antialiased sm:text-[17px];
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-bold tracking-[-0.02em] text-balance text-navy;
+    @apply text-navy font-bold tracking-[-0.02em] text-balance;
   }
   ::selection {
     @apply bg-gold/40;
   }
   :focus-visible {
-    @apply rounded-[4px] outline-2 outline-offset-2 outline-gold;
+    @apply outline-gold rounded-[4px] outline-2 outline-offset-2;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -75,22 +75,22 @@
   }
   /* Small label above section headings. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-sm font-semibold text-muted;
+    @apply text-muted inline-flex items-center gap-2 text-sm font-semibold;
   }
   .eyebrow::before {
     content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-gold;
+    @apply bg-gold h-1.5 w-1.5 rounded-full;
   }
   /* Card: white, rounded, thin border, lifts slightly on hover when interactive. */
   .card {
-    @apply rounded-card border border-border bg-white;
+    @apply rounded-card border-border border bg-white;
   }
   .card-hover {
     @apply transition duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:shadow-[0_12px_32px_-12px_rgb(15_23_42/0.18)];
   }
   /* Form fields */
   .field {
-    @apply block min-h-12 w-full rounded-button border border-border bg-white px-4 text-ink placeholder:text-muted/70 transition-colors focus:border-navy focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-gold/60;
+    @apply rounded-button border-border text-ink placeholder:text-muted/70 focus:border-navy focus:ring-gold/60 block min-h-12 w-full border bg-white px-4 transition-colors focus:ring-2 focus:outline-none focus-visible:outline-none;
   }
 }
 

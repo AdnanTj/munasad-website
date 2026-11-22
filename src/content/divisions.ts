@@ -267,6 +267,12 @@ export const divisions: Division[] = [
       { name: "Chilli Pepper", origin: "Nigeria", image: img("agriculture", "chilli-pepper.jpg") },
       { name: "Rice", origin: "Nigeria", image: img("agriculture", "rice.jpg") },
       { name: "Stone Flower", origin: "Nigeria", image: img("agriculture", "stone-flower.jpg") },
+      { name: "White Sorghum", origin: "Nigeria", image: img("agriculture", "white-sorghum.jpg") },
+      { name: "Sesame Seeds", origin: "Nigeria", image: img("agriculture", "sesame.jpg") },
+      { name: "Groundnut", origin: "Nigeria", image: img("agriculture", "groundnut.jpg") },
+      { name: "Black-Eyed Beans", origin: "Nigeria", image: img("agriculture", "black-eyed-beans.jpg") },
+      { name: "Soya Beans", origin: "Nigeria", image: img("agriculture", "soya-beans.jpg") },
+      { name: "Locust Beans", origin: "Nigeria", image: img("agriculture", "locust-beans.jpg") },
     ],
     process: [
       {
@@ -288,7 +294,7 @@ export const divisions: Division[] = [
       "Local wholesalers",
     ],
     seoDescription:
-      "Export of Nigerian agricultural commodities: gum arabic, cashew, shea nut, ginger, tiger nut, hibiscus, chilli pepper, rice and stone flower.",
+      "Export of Nigerian agricultural commodities: gum arabic, cashew, shea nut, sesame, groundnut, sorghum, soya beans, ginger, tiger nut, hibiscus, chilli pepper, rice and more.",
   },
   {
     slug: "accessories",

@@ -149,12 +149,11 @@ export function HeaderBar({ groups }: { groups: NavGroup[] }) {
           ))}
         </nav>
 
-        <Link
-          href="/contact#quote"
-          className={buttonClasses("primary", "hidden min-h-11 sm:inline-flex")}
-        >
-          Get a Quote
-        </Link>
+        <div className="hidden sm:block">
+          <Link href="/contact#quote" className={buttonClasses("primary", "min-h-11")}>
+            Get a Quote
+          </Link>
+        </div>
 
         <button
           type="button"

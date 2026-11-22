@@ -2,6 +2,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { OrganizationJsonLd } from "@/components/site/OrganizationJsonLd";
 
 /** Public site chrome. Admin routes live outside this group and get their own layout. */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -13,6 +14,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       >
         Skip to content
       </a>
+      <OrganizationJsonLd />
       <Header />
       <main id="main">{children}</main>
       <Footer />

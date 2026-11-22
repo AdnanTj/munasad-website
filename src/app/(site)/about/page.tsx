@@ -158,7 +158,7 @@ export default function AboutPage() {
                   <div className="bg-surface relative aspect-[1/1.414] overflow-hidden rounded-xl">
                     <Image
                       src={c.image}
-                      alt={c.name}
+                      alt=""
                       fill
                       sizes="(min-width: 640px) 360px, 100vw"
                       className="object-contain"

@@ -68,7 +68,7 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
         onClose={() => setSelected(null)}
         // Click on the dimmed backdrop (the dialog element itself, outside the panel) closes it.
         onClick={(e) => e.target === e.currentTarget && setSelected(null)}
-        className="rounded-card backdrop:bg-ink/50 m-auto w-[calc(100%-2rem)] max-w-3xl overflow-hidden bg-white p-0 shadow-2xl backdrop:backdrop-blur-sm open:animate-[team-in_0.25s_ease-out]"
+        className="rounded-card backdrop:bg-ink/50 m-auto w-[calc(100%-2rem)] max-h-[90svh] max-w-3xl overflow-y-auto bg-white p-0 shadow-2xl backdrop:backdrop-blur-sm open:animate-[team-in_0.25s_ease-out]"
       >
         {selected && (
           <div className="grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
@@ -95,7 +95,7 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
                 {selected.name}
               </h3>
               <p className="text-gold-dark mt-1 font-semibold">{selected.title}</p>
-              <p className="text-muted mt-5">{selected.bio}</p>
+              <p className="text-muted mt-5 whitespace-pre-line">{selected.bio}</p>
             </div>
           </div>
         )}

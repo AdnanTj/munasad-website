@@ -5,6 +5,7 @@ import { company } from "@/content/company";
 import { db } from "@/lib/db";
 import { divisionName, getDivision } from "@/content/divisions";
 import { quoteSchema, type QuoteResult } from "@/lib/quote-schema";
+import { rateLimit } from "@/lib/rate-limit";
 
 const escape = (s: string) =>
   s.replace(
@@ -24,6 +25,14 @@ export async function submitQuote(input: unknown): Promise<QuoteResult> {
 
   // Bots fill the hidden field: pretend success so they don't retry.
   if (data.website) return { ok: true, reference: "MC-Q-000000" };
+
+  // At most 5 requests per visitor every 10 minutes.
+  if (!(await rateLimit("quote", 5, 10 * 60 * 1000))) {
+    return {
+      ok: false,
+      error: `You've sent several requests in a short time. Please wait a few minutes, or call us on ${company.phones[0].display}.`,
+    };
+  }
 
   const division =
     data.division && getDivision(data.division) ? divisionName(data.division) : "General enquiry";

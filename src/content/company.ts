@@ -180,37 +180,37 @@ export const leadership: Leader[] = [
   {
     name: "Alhaji Abubakar Mijinyawa",
     title: "Chairman",
-    bio: "Strategic leader with a track record of driving growth and innovation. Holds a Diploma in Production Management (Kaduna State Polytechnic) and a B.Sc. in Business Administration (University of Lagos), with vast experience in minerals mining.",
+    bio: "Abubakar Mijinyawa is an expert and strategic leader with a proven track record of driving growth and innovation. With a solid educational foundation in Production Management and Business Administration, he brings vast experience in minerals mining.\n\nEducation:\n• Diploma in Production Management — Kaduna State Polytechnic\n• Bachelor's Degree in Business Administration — University of Lagos",
     photo: "/images/leadership/abubakar-mijinyawa.jpg",
   },
   {
     name: "Hajiya Samira Abubakar",
     title: "Vice Chairman",
-    bio: "Provides strategic guidance and governance oversight, shapes policy direction and upholds the company's values of integrity, excellence and partnership.",
+    bio: "Samira provides strategic guidance and governance oversight at the highest level of the company. She plays a key role in shaping policy direction, upholding ethical standards, and ensuring that the organisation's growth remains aligned with its core values of integrity, excellence and partnership. Her leadership supports the board in guiding Munasad Crestpoint's long-term vision.",
     photo: "/images/leadership/samira-abubakar.jpg",
   },
   {
     name: "Sadiq Hamisu Shariff",
     title: "Director",
-    bio: "B.Sc. Business Administration. Specialist in market strategy and local business development, with experience in procurement, mining & minerals, and large-scale importation.",
+    bio: "Sadiq Hamisu Shariff brings a wealth of entrepreneurial expertise and a proven track record of operational success. A graduate with a B.Sc. in Business Administration, he combines academic grounding with years of hands-on experience to steer the company's strategic growth.\n\nA specialist in market strategy and local business development, his deep understanding of the Nigerian commercial landscape keeps the company competitive and agile, and he has been instrumental in building its reputation as a reliable player in the domestic market.\n\nExperience:\n• Procurement — strategic sourcing of goods and services for quality and cost-effectiveness\n• Mining & minerals — extraction and trade of mineral resources\n• Importation & trade — managing large-scale importation businesses and logistics chains",
     photo: "/images/leadership/sadiq-hamisu-shariff.jpg",
   },
   {
     name: "Nassir Mamman Nassir",
     title: "Director",
-    bio: "B.Sc. Business Administration. Contributes to strategic direction, operational oversight and growth.",
+    bio: "Nassir contributes to the strategic direction, operational oversight and growth of the company. He brings a solid foundation in business management to support Munasad Crestpoint's mission of delivering reliable, high-quality products — including beverages, confectionery, fashion accessories and general merchandise — to retailers, wholesalers and institutional buyers across Nigeria and the wider region.",
     photo: "/images/leadership/nassir-mamman-nassir.jpg",
   },
   {
     name: "Sadiq Mamman Nassir",
     title: "Director",
-    bio: "IT background. Oversees the technology and digital systems behind operations, inventory, logistics and communication.",
+    bio: "Sadiq oversees the technology and digital systems that support efficient operations, inventory management, logistics coordination and customer service. His IT background strengthens Munasad Crestpoint's ability to maintain reliable processes and deliver consistent value across its product range.",
     photo: "/images/leadership/sadiq-mamman-nassir.jpg",
   },
   {
     name: "Kabir Mamman Nassir",
     title: "Director",
-    bio: "Business Administration background. Leads commercial strategy, business development and market expansion.",
+    bio: "Kabir focuses on commercial strategy, business development and market expansion. He leads efforts to strengthen relationships with key retailers, wholesalers and institutional buyers, identify new distribution opportunities, and grow the company's presence across Nigeria and the wider West African region. His role centres on driving sales performance, negotiating strategic partnerships, and ensuring the product portfolio reaches the right markets efficiently and profitably.",
     photo: "/images/leadership/kabir-mamman-nassir.jpg",
   },
 ];
@@ -261,7 +261,7 @@ export const certificates = [
     image: "/images/certificates/cac-certificate.jpg",
   },
   {
-    name: "FIRS Tax Clearance Certificate",
+    name: "Tax Clearance Certificate (NRS)",
     image: "/images/certificates/firs-tax-clearance.jpg",
   },
 ];
