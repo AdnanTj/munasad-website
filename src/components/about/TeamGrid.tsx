@@ -8,7 +8,31 @@ export interface TeamMember {
   name: string;
   title: string;
   bio: string;
-  photo: string;
+  photo?: string;
+}
+
+/** "Hajiya Samira Abubakar" → "SA" (honorifics skipped). */
+function initials(name: string) {
+  const words = name.split(/\s+/).filter((w) => !/^(alhaji|hajiya|mr|mrs|ms|dr|engr)\.?$/i.test(w));
+  return (words[0]?.[0] ?? "") + (words.length > 1 ? words[words.length - 1][0] : "");
+}
+
+/** Photo, or a navy initials card when no photo has been supplied yet. */
+function Portrait({ member, sizes, alt }: { member: TeamMember; sizes: string; alt: string }) {
+  if (member.photo) {
+    return <Image src={member.photo} alt={alt} fill sizes={sizes} className="object-cover" />;
+  }
+  return (
+    <div
+      role={alt ? "img" : undefined}
+      aria-label={alt || undefined}
+      aria-hidden={alt ? undefined : true}
+      className="bg-navy absolute inset-0 flex items-center justify-center"
+    >
+      <span className="text-6xl font-bold tracking-tight text-white">{initials(member.name)}</span>
+      <span className="bg-gold absolute bottom-[30%] h-1 w-10 rounded-full" />
+    </div>
+  );
 }
 
 /**
@@ -38,12 +62,10 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
               className="card card-hover group flex h-full w-full flex-col overflow-hidden text-left"
             >
               <div className="bg-surface relative aspect-[4/5] w-full">
-                <Image
-                  src={m.photo}
+                <Portrait
+                  member={m}
                   alt=""
-                  fill
                   sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
@@ -68,17 +90,15 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
         onClose={() => setSelected(null)}
         // Click on the dimmed backdrop (the dialog element itself, outside the panel) closes it.
         onClick={(e) => e.target === e.currentTarget && setSelected(null)}
-        className="rounded-card backdrop:bg-ink/50 m-auto w-[calc(100%-2rem)] max-h-[90svh] max-w-3xl overflow-y-auto bg-white p-0 shadow-2xl backdrop:backdrop-blur-sm open:animate-[team-in_0.25s_ease-out]"
+        className="rounded-card backdrop:bg-ink/50 m-auto max-h-[90svh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto bg-white p-0 shadow-2xl backdrop:backdrop-blur-sm open:animate-[team-in_0.25s_ease-out]"
       >
         {selected && (
           <div className="grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div className="bg-surface relative aspect-[4/3] sm:aspect-auto sm:min-h-[420px]">
-              <Image
-                src={selected.photo}
+              <Portrait
+                member={selected}
                 alt={`${selected.name}, ${selected.title}`}
-                fill
                 sizes="(min-width: 640px) 300px, 100vw"
-                className="object-cover"
               />
             </div>
             <div className="relative p-6 sm:p-8">

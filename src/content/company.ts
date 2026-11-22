@@ -42,8 +42,8 @@ export interface Leader {
   name: string;
   title: string;
   bio: string;
-  /** Path under /public. Placeholder until the client supplies photos. */
-  photo: string;
+  /** Path under /public. Leave out to show an initials card until a real photo is supplied. */
+  photo?: string;
 }
 
 const mapLinks = (address: string) => ({
@@ -187,7 +187,8 @@ export const leadership: Leader[] = [
     name: "Hajiya Samira Abubakar",
     title: "Vice Chairman",
     bio: "Samira provides strategic guidance and governance oversight at the highest level of the company. She plays a key role in shaping policy direction, upholding ethical standards, and ensuring that the organisation's growth remains aligned with its core values of integrity, excellence and partnership. Her leadership supports the board in guiding Munasad Crestpoint's long-term vision.",
-    photo: "/images/leadership/samira-abubakar.jpg",
+    // No photo in either company profile yet — save it as /images/leadership/samira-abubakar.jpg and restore this line:
+    // photo: "/images/leadership/samira-abubakar.jpg",
   },
   {
     name: "Sadiq Hamisu Shariff",

@@ -38,9 +38,24 @@ function collect(): Needed[] {
   const list: Needed[] = [
     { path: siteImages.homeHero.src, label: "Home hero", kind: "hero", section: "Site pages" },
     { path: siteImages.aboutHero.src, label: "About hero", kind: "hero", section: "Site pages" },
-    { path: siteImages.aboutStory.src, label: "About — who we are", kind: "product", section: "Site pages" },
-    { path: siteImages.projectsHero.src, label: "Projects hero", kind: "hero", section: "Site pages" },
-    { path: siteImages.contactHero.src, label: "Contact hero", kind: "hero", section: "Site pages" },
+    {
+      path: siteImages.aboutStory.src,
+      label: "About — who we are",
+      kind: "product",
+      section: "Site pages",
+    },
+    {
+      path: siteImages.projectsHero.src,
+      label: "Projects hero",
+      kind: "hero",
+      section: "Site pages",
+    },
+    {
+      path: siteImages.contactHero.src,
+      label: "Contact hero",
+      kind: "hero",
+      section: "Site pages",
+    },
   ];
   // Disabled divisions are skipped — their images aren't needed until they go live.
   for (const d of getEnabledDivisions()) {
@@ -50,7 +65,13 @@ function collect(): Needed[] {
     }
   }
   for (const l of leadership) {
-    list.push({ path: l.photo, label: `${l.name} — ${l.title}`, kind: "portrait", section: "Leadership" });
+    if (!l.photo) continue; // shown as an initials card on the site
+    list.push({
+      path: l.photo,
+      label: `${l.name} — ${l.title}`,
+      kind: "portrait",
+      section: "Leadership",
+    });
   }
   for (const c of certificates) {
     list.push({ path: c.image, label: c.name, kind: "certificate", section: "Certificates" });
@@ -173,7 +194,8 @@ function writeImagesNeeded(items: Needed[], placeholders: Set<string>) {
   for (const [k, v] of Object.entries(SIZES)) md += `| ${k} | ${v.note} |\n`;
   md += `\nProject photos are **not** listed here — they are uploaded from the admin panel.\n`;
   const disabled = divisions.filter((d) => !d.enabled).map((d) => d.name);
-  if (disabled.length) md += `Disabled divisions (${disabled.join(", ")}) are not listed until their content is ready.\n`;
+  if (disabled.length)
+    md += `Disabled divisions (${disabled.join(", ")}) are not listed until their content is ready.\n`;
 
   for (const [section, list] of sections) {
     md += `\n## ${section}\n\n| Status | Image | File | Type |\n| --- | --- | --- | --- |\n`;
