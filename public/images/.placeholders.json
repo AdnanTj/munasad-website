@@ -1,13 +1,9 @@
 [
-  "/images/about/hero.jpg",
-  "/images/about/story.jpg",
-  "/images/contact/hero.jpg",
   "/images/divisions/construction/hero.jpg",
   "/images/divisions/construction/roofing-aluminium.jpg",
   "/images/divisions/construction/roofing-long-span.jpg",
   "/images/divisions/construction/roofing-stone-coated.jpg",
   "/images/divisions/import-export/containers.jpg",
-  "/images/divisions/import-export/hero.jpg",
   "/images/divisions/mining/access-roads.jpg",
   "/images/divisions/mining/camp.jpg",
   "/images/divisions/mining/earthworks.jpg",
@@ -19,6 +15,5 @@
   "/images/divisions/solar/inverters.jpg",
   "/images/divisions/solar/panels.jpg",
   "/images/divisions/solar/street-lights.jpg",
-  "/images/leadership/samira-abubakar.jpg",
-  "/images/projects/hero.jpg"
+  "/images/leadership/samira-abubakar.jpg"
 ]
