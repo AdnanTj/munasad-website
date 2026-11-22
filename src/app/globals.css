@@ -28,7 +28,7 @@
   --container-prose: 65ch;
 
   /* Type: hero 36–40px mobile → 56–64px desktop */
-  --text-hero: clamp(2.25rem, 4.6vw, 4rem);
+  --text-hero: clamp(2.25rem, 4.2vw, 3.5rem);
   --text-hero--line-height: 1.08;
   --text-h2: clamp(1.75rem, 3vw, 2.5rem);
   --text-h2--line-height: 1.15;

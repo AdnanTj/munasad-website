@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, House, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useFocusTrap } from "@/lib/use-focus-trap";
@@ -12,6 +12,7 @@ import { Logo } from "./Logo";
 import type { NavGroup } from "./nav-data";
 
 const links = [
+  { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
@@ -65,11 +66,12 @@ export function HeaderBar({ groups }: { groups: NavGroup[] }) {
     };
   }, [mobile]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
   const linkClass = (active: boolean) =>
     cn(
       "inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-[15px] font-medium transition-colors hover:text-navy",
-      active ? "text-navy" : "text-ink/75",
+      active ? "bg-surface text-navy" : "text-ink/75",
     );
 
   return (
@@ -84,6 +86,14 @@ export function HeaderBar({ groups }: { groups: NavGroup[] }) {
 
         {/* Desktop nav */}
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <Link
+            href="/"
+            className={linkClass(isActive("/"))}
+            aria-current={isActive("/") ? "page" : undefined}
+          >
+            <House className="h-4 w-4" aria-hidden />
+            Home
+          </Link>
           <div ref={dropRef} className="relative">
             <button
               type="button"
@@ -137,7 +147,7 @@ export function HeaderBar({ groups }: { groups: NavGroup[] }) {
               )}
             </AnimatePresence>
           </div>
-          {links.map((l) => (
+          {links.slice(1).map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -202,7 +212,7 @@ export function HeaderBar({ groups }: { groups: NavGroup[] }) {
               </div>
               <nav aria-label="Mobile" className="flex-1 px-5 py-6">
                 <ul className="space-y-1">
-                  {[{ name: "Home", href: "/" }, ...links].map((l) => (
+                  {links.map((l) => (
                     <li key={l.href}>
                       <Link
                         href={l.href}

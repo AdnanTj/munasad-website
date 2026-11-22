@@ -270,7 +270,11 @@ export const divisions: Division[] = [
       { name: "White Sorghum", origin: "Nigeria", image: img("agriculture", "white-sorghum.jpg") },
       { name: "Sesame Seeds", origin: "Nigeria", image: img("agriculture", "sesame.jpg") },
       { name: "Groundnut", origin: "Nigeria", image: img("agriculture", "groundnut.jpg") },
-      { name: "Black-Eyed Beans", origin: "Nigeria", image: img("agriculture", "black-eyed-beans.jpg") },
+      {
+        name: "Black-Eyed Beans",
+        origin: "Nigeria",
+        image: img("agriculture", "black-eyed-beans.jpg"),
+      },
       { name: "Soya Beans", origin: "Nigeria", image: img("agriculture", "soya-beans.jpg") },
       { name: "Locust Beans", origin: "Nigeria", image: img("agriculture", "locust-beans.jpg") },
     ],

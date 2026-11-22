@@ -30,6 +30,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        breadcrumbs={[{ name: "About us" }]}
         eyebrow="About us"
         title="A reliable bridge between quality and the people who need it"
         text="Trade, construction and energy — delivered with integrity from our offices in Abuja, Kano and Kaduna."

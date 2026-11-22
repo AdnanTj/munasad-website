@@ -27,6 +27,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
   return (
     <>
       <PageHero
+        breadcrumbs={[{ name: "Projects" }]}
         eyebrow="Our work"
         title="Projects"
         text="A selection of the buildings, roads, solar installations and supply contracts we have delivered."

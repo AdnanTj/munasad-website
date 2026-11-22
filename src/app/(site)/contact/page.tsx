@@ -24,6 +24,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   return (
     <>
       <PageHero
+        breadcrumbs={[{ name: "Contact" }]}
         eyebrow="Contact"
         title="Let's talk about what you need"
         text="Send us a request below, call, or chat on WhatsApp — we reply within one business day."

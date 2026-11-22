@@ -43,6 +43,7 @@ export default async function DivisionPage({ params }: PageProps<"/divisions/[sl
   return (
     <>
       <PageHero
+        breadcrumbs={[{ name: "Divisions", href: "/#divisions" }, { name: d.name }]}
         eyebrow={d.group === "trade" ? "Trade" : "Construction & Energy"}
         title={d.name}
         text={d.tagline}
