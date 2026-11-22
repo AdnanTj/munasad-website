@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, House, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 import { buttonClasses } from "@/components/ui/Button";
@@ -26,9 +27,15 @@ export function HeaderBar({ groups }: { groups: NavGroup[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [dropdown, setDropdown] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [mobileDivisions, setMobileDivisions] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const dropRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   useFocusTrap(panelRef, mobile, () => setMobile(false));
+
+  // Portals need document.body, which only exists in the browser.
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time client mount flag
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -42,6 +49,7 @@ export function HeaderBar({ groups }: { groups: NavGroup[] }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset UI when the route changes
     setDropdown(false);
     setMobile(false);
+    setMobileDivisions(false);
   }, [pathname]);
 
   // Dropdown: close on outside click or Escape.
@@ -68,6 +76,11 @@ export function HeaderBar({ groups }: { groups: NavGroup[] }) {
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const mobileLink = (active: boolean) =>
+    cn(
+      "flex min-h-12 items-center gap-2 rounded-lg px-3 text-lg font-semibold",
+      active ? "bg-surface text-navy" : "text-ink",
+    );
   const linkClass = (active: boolean) =>
     cn(
       "inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-[15px] font-medium transition-colors hover:text-navy",
@@ -176,90 +189,134 @@ export function HeaderBar({ groups }: { groups: NavGroup[] }) {
         </button>
       </div>
 
-      {/* Mobile slide-in panel */}
-      <AnimatePresence>
-        {mobile && (
-          <div className="fixed inset-0 z-[60] lg:hidden">
-            <motion.div
-              className="bg-ink/40 absolute inset-0"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={fade}
-              onClick={() => setMobile(false)}
-            />
-            <motion.div
-              ref={panelRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menu"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto bg-white"
-            >
-              <div className="border-border flex h-[72px] shrink-0 items-center justify-between border-b px-5">
-                <Logo />
-                <button
-                  type="button"
+      {/* Mobile slide-in panel. Rendered into <body> via a portal: the header's backdrop blur
+          would otherwise trap this fixed panel inside the 72px header box. */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {mobile && (
+              <div className="fixed inset-0 z-[60] lg:hidden">
+                <motion.div
+                  className="bg-ink/40 absolute inset-0"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={fade}
                   onClick={() => setMobile(false)}
-                  className="text-navy hover:bg-surface flex h-11 w-11 items-center justify-center rounded-full"
-                  aria-label="Close menu"
+                />
+                <motion.div
+                  ref={panelRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Menu"
+                  initial={{ x: "100%" }}
+                  animate={{ x: 0 }}
+                  exit={{ x: "100%" }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-y-0 right-0 flex h-dvh w-full max-w-sm flex-col bg-white shadow-2xl"
                 >
-                  <X className="h-6 w-6" aria-hidden />
-                </button>
-              </div>
-              <nav aria-label="Mobile" className="flex-1 px-5 py-6">
-                <ul className="space-y-1">
-                  {links.map((l) => (
-                    <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        className={cn(
-                          "flex min-h-12 items-center rounded-lg px-3 text-lg font-semibold",
-                          (l.href === "/" ? pathname === "/" : isActive(l.href))
-                            ? "bg-surface text-navy"
-                            : "text-ink",
-                        )}
-                      >
-                        {l.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                {groups.map((g) => (
-                  <div key={g.key} className="mt-6">
-                    <p className="eyebrow mb-1 px-3">{g.label}</p>
-                    <ul>
-                      {g.items.map((d) => (
-                        <li key={d.slug}>
-                          <Link
-                            href={`/divisions/${d.slug}`}
+                  <div className="border-border flex h-[72px] shrink-0 items-center justify-between border-b px-5">
+                    <Logo />
+                    <button
+                      type="button"
+                      onClick={() => setMobile(false)}
+                      className="text-navy hover:bg-surface flex h-11 w-11 items-center justify-center rounded-full"
+                      aria-label="Close menu"
+                    >
+                      <X className="h-6 w-6" aria-hidden />
+                    </button>
+                  </div>
+
+                  <nav
+                    aria-label="Mobile"
+                    className="flex-1 overflow-y-auto overscroll-contain px-5 py-6"
+                  >
+                    <ul className="space-y-1">
+                      <li>
+                        <Link href="/" className={mobileLink(pathname === "/")}>
+                          <House className="h-5 w-5" aria-hidden /> Home
+                        </Link>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          aria-expanded={mobileDivisions}
+                          aria-controls="mobile-divisions"
+                          onClick={() => setMobileDivisions((o) => !o)}
+                          className={cn(
+                            mobileLink(pathname.startsWith("/divisions")),
+                            "w-full justify-between",
+                          )}
+                        >
+                          Divisions
+                          <ChevronDown
                             className={cn(
-                              "flex min-h-11 items-center rounded-lg px-3 font-medium",
-                              pathname === `/divisions/${d.slug}`
-                                ? "bg-surface text-navy"
-                                : "text-ink/80",
+                              "h-5 w-5 transition-transform duration-200",
+                              mobileDivisions && "rotate-180",
                             )}
-                          >
-                            {d.name}
+                            aria-hidden
+                          />
+                        </button>
+                        <AnimatePresence initial={false}>
+                          {mobileDivisions && (
+                            <motion.div
+                              id="mobile-divisions"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={fade}
+                              className="overflow-hidden"
+                            >
+                              {groups.map((g) => (
+                                <div
+                                  key={g.key}
+                                  className="border-border mt-2 mb-3 ml-3 border-l pl-3"
+                                >
+                                  <p className="eyebrow mb-1 px-3">{g.label}</p>
+                                  <ul>
+                                    {g.items.map((d) => (
+                                      <li key={d.slug}>
+                                        <Link
+                                          href={`/divisions/${d.slug}`}
+                                          className={cn(
+                                            "flex min-h-11 items-center rounded-lg px-3 font-medium",
+                                            pathname === `/divisions/${d.slug}`
+                                              ? "bg-surface text-navy"
+                                              : "text-ink/80",
+                                          )}
+                                        >
+                                          {d.name}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </li>
+                      {links.slice(1).map((l) => (
+                        <li key={l.href}>
+                          <Link href={l.href} className={mobileLink(isActive(l.href))}>
+                            {l.name}
                           </Link>
                         </li>
                       ))}
                     </ul>
+                  </nav>
+
+                  <div className="border-border shrink-0 border-t p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+                    <Link href="/contact#quote" className={buttonClasses("primary", "w-full")}>
+                      Get a Quote
+                    </Link>
                   </div>
-                ))}
-              </nav>
-              <div className="border-border border-t p-5">
-                <Link href="/contact#quote" className={buttonClasses("primary", "w-full")}>
-                  Get a Quote
-                </Link>
+                </motion.div>
               </div>
-            </motion.div>
-          </div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </header>
   );
 }
