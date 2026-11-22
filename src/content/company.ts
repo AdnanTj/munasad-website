@@ -1,0 +1,288 @@
+/**
+ * Single source of truth for company information.
+ * Edit contacts, offices, values, leadership and taglines here — every page reads from this file.
+ */
+import {
+  Award,
+  Handshake,
+  HardHat,
+  Leaf,
+  ShieldCheck,
+  Truck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+
+export interface Office {
+  label: string;
+  city: string;
+  address: string;
+  /** Google Maps search link (no API key needed). */
+  mapUrl: string;
+  /** Embeddable map URL for an <iframe>. */
+  embedUrl: string;
+}
+
+export interface Phone {
+  display: string;
+  /** E.164 format for tel: links. */
+  tel: string;
+}
+
+export interface CoreValue {
+  name: string;
+  icon: LucideIcon;
+  /** One-liner for the home page. */
+  short: string;
+  /** Short paragraph for the About page. */
+  description: string;
+}
+
+export interface Leader {
+  name: string;
+  title: string;
+  bio: string;
+  /** Path under /public. Placeholder until the client supplies photos. */
+  photo: string;
+}
+
+const mapLinks = (address: string) => ({
+  mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
+  embedUrl: `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`,
+});
+
+const offices: Office[] = [
+  {
+    label: "Main Branch",
+    city: "Abuja",
+    address: "No. 9 Edo House, CBD, FCT Abuja, Nigeria",
+  },
+  {
+    label: "Kano Branch",
+    city: "Kano",
+    address: "No. 8, Gwarzo Road, Behind FCE, Kano State, Nigeria",
+  },
+  {
+    label: "Kaduna Branch",
+    city: "Kaduna",
+    address: "No. 1/7 Halliru Dan Toro, Malali, Kaduna State, Nigeria",
+  },
+].map((o) => ({ ...o, ...mapLinks(o.address) }));
+
+export const company = {
+  name: "Munasad Crestpoint Limited",
+  shortName: "Munasad Crestpoint",
+  monogram: "MC",
+  rcNumber: "RC 9611395",
+  tagline: "Connecting Markets. Delivering Value. Building Trust.",
+  description:
+    "A CAC-registered Nigerian company delivering quality goods, infrastructure and energy solutions across Nigeria and West Africa.",
+  taglines: {
+    trade:
+      "Building Bridges of Trade • Delivering Excellence Across Borders • Creating Lasting Value",
+    construction: "Building the Future • Engineering Excellence • Powering Progress",
+  },
+  email: "munasadcrestpointlimited@gmail.com",
+  phones: [
+    { display: "0803 682 8656", tel: "+2348036828656" },
+    { display: "0810 079 6514", tel: "+2348100796514" },
+    { display: "0809 191 6354", tel: "+2348091916354" },
+  ] satisfies Phone[],
+  /** Digits only, international format, used for wa.me links. */
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348036828656",
+  offices,
+} as const;
+
+export const aboutText = {
+  intro:
+    "Munasad Crestpoint Limited is a dynamic, forward-looking Nigerian enterprise registered with the Corporate Affairs Commission. It was established to be a reliable, ethical and efficient bridge between quality international products and the Nigerian and West African markets, and has grown into building construction, road construction, design & survey, mining support and solar energy.",
+  name: "The name reflects the founders' ambition to reach the “crest” — the highest point of excellence and reliability — while staying grounded in practical, results-oriented work.",
+  vision:
+    "To become Nigeria's leading and most trusted indigenous company in the importation, exportation and supply of quality goods, and in construction, infrastructure and energy — recognised for quality, safety, authenticity, reliable delivery and unwavering integrity.",
+  mission:
+    "To source, import, export and distribute high-quality products, and to deliver quality building and road construction, precise design and survey, efficient mining support and dependable solar solutions — creating exceptional value for customers and stakeholders through efficient operations, strong partnerships and continuous improvement.",
+  ceoStatement:
+    "When we established this company, our founding conviction was straightforward yet powerful: Nigeria's consumers and businesses deserve reliable access to quality products and infrastructure, delivered by a partner that operates with integrity, professionalism and a genuine commitment to long-term relationships.",
+  ceoAttribution: "The Chief Executive Officer",
+};
+
+export const pillars = [
+  {
+    title: "Quality First / Technical Excellence",
+    description:
+      "Authentic products from vetted suppliers and construction work delivered to specification, inspected at every stage.",
+  },
+  {
+    title: "Operational Reliability",
+    description:
+      "Dependable sourcing, logistics and project delivery — on schedule, on budget and fully documented.",
+  },
+  {
+    title: "Ethical Partnership",
+    description:
+      "Transparent dealings and long-term relationships with customers, suppliers, communities and regulators.",
+  },
+];
+
+export const coreValues: CoreValue[] = [
+  {
+    name: "Integrity",
+    icon: ShieldCheck,
+    short: "Honest, transparent dealings in every transaction.",
+    description:
+      "We do what we say. Our pricing, documentation and communication are transparent, and we honour our commitments to customers, suppliers and regulators.",
+  },
+  {
+    name: "Excellence",
+    icon: Award,
+    short: "High standards in every product and project.",
+    description:
+      "From the goods we import to the structures we build, we hold ourselves to high standards of quality, workmanship and professionalism.",
+  },
+  {
+    name: "Reliability",
+    icon: Truck,
+    short: "Consistent supply and on-time delivery.",
+    description:
+      "Customers plan around us. We maintain stock, manage logistics carefully and deliver projects on schedule so our partners can depend on us.",
+  },
+  {
+    name: "Safety",
+    icon: HardHat,
+    short: "People and sites protected, always.",
+    description:
+      "Method statements, risk assessments, PPE and site inductions are standard on every job. No deadline is worth compromising the safety of people or communities.",
+  },
+  {
+    name: "Customer Focus",
+    icon: Users,
+    short: "Solutions shaped around your needs.",
+    description:
+      "We listen first, then tailor product mixes, delivery schedules and project solutions to what each customer actually needs.",
+  },
+  {
+    name: "Innovation & Sustainability",
+    icon: Leaf,
+    short: "Smarter methods, cleaner energy.",
+    description:
+      "We embrace better technology and cleaner energy — from digital inventory systems to solar solutions — and act responsibly toward the environment.",
+  },
+  {
+    name: "Partnership",
+    icon: Handshake,
+    short: "Long-term relationships that create shared value.",
+    description:
+      "We grow with our customers, suppliers and communities, building relationships that last well beyond a single order or project.",
+  },
+];
+
+export const leadership: Leader[] = [
+  {
+    name: "Alhaji Abubakar Mijinyawa",
+    title: "Chairman",
+    bio: "Strategic leader with a track record of driving growth and innovation. Holds a Diploma in Production Management (Kaduna State Polytechnic) and a B.Sc. in Business Administration (University of Lagos), with vast experience in minerals mining.",
+    photo: "/images/leadership/abubakar-mijinyawa.jpg",
+  },
+  {
+    name: "Hajiya Samira Abubakar",
+    title: "Vice Chairman",
+    bio: "Provides strategic guidance and governance oversight, shapes policy direction and upholds the company's values of integrity, excellence and partnership.",
+    photo: "/images/leadership/samira-abubakar.jpg",
+  },
+  {
+    name: "Sadiq Hamisu Shariff",
+    title: "Director",
+    bio: "B.Sc. Business Administration. Specialist in market strategy and local business development, with experience in procurement, mining & minerals, and large-scale importation.",
+    photo: "/images/leadership/sadiq-hamisu-shariff.jpg",
+  },
+  {
+    name: "Nassir Mamman Nassir",
+    title: "Director",
+    bio: "B.Sc. Business Administration. Contributes to strategic direction, operational oversight and growth.",
+    photo: "/images/leadership/nassir-mamman-nassir.jpg",
+  },
+  {
+    name: "Sadiq Mamman Nassir",
+    title: "Director",
+    bio: "IT background. Oversees the technology and digital systems behind operations, inventory, logistics and communication.",
+    photo: "/images/leadership/sadiq-mamman-nassir.jpg",
+  },
+  {
+    name: "Kabir Mamman Nassir",
+    title: "Director",
+    bio: "Business Administration background. Leads commercial strategy, business development and market expansion.",
+    photo: "/images/leadership/kabir-mamman-nassir.jpg",
+  },
+];
+
+/**
+ * Count-up stats on the home page. Edit values here.
+ * TODO: confirm "states served" and "ECOWAS markets" figures with the client.
+ */
+export const stats = [
+  { value: 3, suffix: "", label: "Offices — Abuja, Kano, Kaduna" },
+  { value: 7, suffix: "", label: "Divisions across Trade & Build" },
+  { value: 36, suffix: "", label: "States served" },
+  { value: 15, suffix: "", label: "ECOWAS markets reached" },
+];
+
+export const trustPoints = [
+  `CAC Registered (${company.rcNumber})`,
+  "Offices in Abuja, Kano & Kaduna",
+  "Tax Compliant",
+  "Serving Nigeria & ECOWAS",
+];
+
+export const compliancePoints = [
+  {
+    title: "Product authenticity & documentation",
+    description:
+      "Goods are sourced from vetted suppliers with full commercial, origin and customs documentation.",
+  },
+  {
+    title: "Systematic quality control",
+    description:
+      "Inspection at sourcing, receipt and delivery for goods; stage-by-stage checks and testing on construction sites.",
+  },
+  {
+    title: "Health & safety on every site",
+    description: "Method statements, risk assessments, PPE and site inductions for every project.",
+  },
+  {
+    title: "Regulatory compliance",
+    description:
+      "Compliance with Nigerian customs, building codes, environmental, mining and energy regulations.",
+  },
+];
+
+export const certificates = [
+  {
+    name: "CAC Certificate of Incorporation",
+    image: "/images/certificates/cac-certificate.jpg",
+  },
+  {
+    name: "FIRS Tax Clearance Certificate",
+    image: "/images/certificates/firs-tax-clearance.jpg",
+  },
+];
+
+/** Page-level photography. Placeholders until the client supplies real photos (see IMAGES_NEEDED.md). */
+export const siteImages = {
+  homeHero: {
+    src: "/images/home/hero.jpg",
+    alt: "Munasad Crestpoint trade and construction operations",
+  },
+  aboutHero: { src: "/images/about/hero.jpg", alt: "The Munasad Crestpoint team at work" },
+  aboutStory: {
+    src: "/images/about/story.jpg",
+    alt: "Goods being received and inspected at our warehouse",
+  },
+  projectsHero: { src: "/images/projects/hero.jpg", alt: "A completed Munasad Crestpoint project" },
+  contactHero: { src: "/images/contact/hero.jpg", alt: "Munasad Crestpoint head office in Abuja" },
+} as const;
+
+/** Builds a wa.me link with an optional pre-filled message. */
+export function whatsappLink(message?: string) {
+  const base = `https://wa.me/${company.whatsappNumber}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}

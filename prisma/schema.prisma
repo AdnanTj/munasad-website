@@ -1,0 +1,71 @@
+// Database schema. After editing, run `npm run db:migrate` to update the database.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+/// A portfolio project shown on /projects. Division is a slug from src/content/divisions.ts.
+model Project {
+  id          Int            @id @default(autoincrement())
+  title       String         @db.VarChar(160)
+  slug        String         @unique @db.VarChar(180)
+  division    String         @db.VarChar(60)
+  location    String?        @db.VarChar(160)
+  client      String?        @db.VarChar(160)
+  summary     String         @db.VarChar(300)
+  description String         @db.Text
+  completedAt DateTime?
+  published   Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  images      ProjectImage[]
+
+  @@index([published, completedAt])
+  @@index([division])
+}
+
+/// A photo uploaded to Cloudinary for a project.
+model ProjectImage {
+  id        Int     @id @default(autoincrement())
+  projectId Int
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String  @db.VarChar(500)
+  /// Cloudinary public_id, needed to delete the file.
+  publicId  String  @db.VarChar(255)
+  alt       String? @db.VarChar(200)
+  isCover   Boolean @default(false)
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+/// A quote request from the contact form.
+model Enquiry {
+  id        Int           @id @default(autoincrement())
+  reference String        @unique @db.VarChar(20)
+  name      String        @db.VarChar(100)
+  company   String?       @db.VarChar(120)
+  email     String        @db.VarChar(254)
+  phone     String        @db.VarChar(30)
+  /// Division slug, or null for a general enquiry.
+  division  String?       @db.VarChar(60)
+  message   String        @db.Text
+  status    EnquiryStatus @default(NEW)
+  /// Internal notes, admin only.
+  notes     String?       @db.Text
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}

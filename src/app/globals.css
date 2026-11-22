@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/*
+ * ─── Design tokens — the ONE place to adjust the look ───────────────────────
+ * Tailwind 4 reads its theme from this @theme block (it replaces tailwind.config.js).
+ * Every token here becomes a utility: --color-navy → bg-navy / text-navy,
+ * --radius-card → rounded-card, --container-site → max-w-site, and so on.
+ */
+@theme {
+  /* Colour */
+  --color-surface: #f7f8fa; /* alternating section background */
+  --color-ink: #0f172a; /* body text */
+  --color-muted: #64748b; /* secondary text */
+  --color-navy: #13235b; /* primary: headings, header, footer, buttons */
+  --color-navy-dark: #0c1840; /* primary hover */
+  --color-gold: #f5b800; /* accent — use sparingly */
+  --color-gold-dark: #d9a200;
+  --color-border: #e5e7eb;
+
+  /* Radius */
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-image: 20px;
+
+  /* Layout */
+  --container-site: 1200px;
+  --container-prose: 65ch;
+
+  /* Type: hero 36–40px mobile → 56–64px desktop */
+  --text-hero: clamp(2.25rem, 4.6vw, 4rem);
+  --text-hero--line-height: 1.08;
+  --text-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Font variable is injected by next/font in the root layout. */
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-base leading-[1.7] text-ink antialiased sm:text-[17px];
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-bold tracking-[-0.02em] text-balance text-navy;
+  }
+  ::selection {
+    @apply bg-gold/40;
+  }
+  :focus-visible {
+    @apply rounded-[4px] outline-2 outline-offset-2 outline-gold;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Vertical rhythm between page sections: 64px mobile → 112px desktop. */
+  .section {
+    @apply py-16 lg:py-28;
+  }
+  /* Small label above section headings. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-muted;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-gold;
+  }
+  /* Card: white, rounded, thin border, lifts slightly on hover when interactive. */
+  .card {
+    @apply rounded-card border border-border bg-white;
+  }
+  .card-hover {
+    @apply transition duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:shadow-[0_12px_32px_-12px_rgb(15_23_42/0.18)];
+  }
+  /* Form fields */
+  .field {
+    @apply block min-h-12 w-full rounded-button border border-border bg-white px-4 text-ink placeholder:text-muted/70 transition-colors focus:border-navy focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-gold/60;
+  }
+}
+
+/* Team profile dialog entrance (skipped under reduced motion). */
+@keyframes team-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

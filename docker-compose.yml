@@ -1,0 +1,17 @@
+# Local MySQL 8 for development. Start with: docker compose up -d
+# Matches DATABASE_URL in .env.example (root / password, database "munasad").
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: munasad-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: munasad
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
