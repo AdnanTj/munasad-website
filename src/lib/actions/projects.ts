@@ -76,6 +76,15 @@ function parseForm(formData: FormData) {
   });
 }
 
+const idSchema = z.coerce.number().int().positive();
+
+/** Prisma's unique-constraint error, e.g. two saves racing for the same slug. */
+const isUniqueClash = (err: unknown) => (err as { code?: string } | null)?.code === "P2002";
+const slugTaken: ProjectFormState = {
+  error: "Please fix the highlighted fields.",
+  fieldErrors: { slug: "This slug is already in use. Try another." },
+};
+
 const fieldErrors = (error: z.ZodError) =>
   Object.fromEntries(error.issues.map((i) => [String(i.path[0]), i.message])) as Record<
     string,
@@ -104,7 +113,13 @@ export async function createProject(
     return { error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
   const data = parsed.data;
   const slug = await uniqueSlug(data.slug || slugify(data.title));
-  const project = await db.project.create({ data: { ...data, slug } });
+  let project;
+  try {
+    project = await db.project.create({ data: { ...data, slug } });
+  } catch (err) {
+    if (isUniqueClash(err)) return slugTaken;
+    throw err;
+  }
   revalidateProject(slug, data.division);
   redirect(`/admin/projects/${project.id}?created=1`);
 }
@@ -114,7 +129,9 @@ export async function updateProject(
   formData: FormData,
 ): Promise<ProjectFormState> {
   await requireAdmin();
-  const id = Number(formData.get("id"));
+  const idParsed = idSchema.safeParse(formData.get("id"));
+  if (!idParsed.success) return { error: "Invalid project — please reload and try again." };
+  const id = idParsed.data;
   const existing = await db.project.findUnique({
     where: { id },
     select: { slug: true, division: true },
@@ -125,7 +142,12 @@ export async function updateProject(
     return { error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
   const data = parsed.data;
   const slug = await uniqueSlug(data.slug || slugify(data.title), id);
-  await db.project.update({ where: { id }, data: { ...data, slug } });
+  try {
+    await db.project.update({ where: { id }, data: { ...data, slug } });
+  } catch (err) {
+    if (isUniqueClash(err)) return slugTaken;
+    throw err;
+  }
   revalidateProject(existing.slug, existing.division);
   revalidateProject(slug, data.division);
   return { ok: true };
@@ -133,7 +155,7 @@ export async function updateProject(
 
 export async function deleteProject(formData: FormData) {
   await requireAdmin();
-  const id = Number(formData.get("id"));
+  const id = idSchema.parse(formData.get("id"));
   const project = await db.project.findUnique({
     where: { id },
     include: { images: { select: { publicId: true } } },

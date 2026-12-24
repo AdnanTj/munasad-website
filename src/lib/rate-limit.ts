@@ -7,9 +7,21 @@ import { headers } from "next/headers";
  */
 const buckets = new Map<string, { count: number; resetAt: number }>();
 
+/**
+ * Best-effort client IP. Prefers x-real-ip (set by Vercel and typical nginx configs), then the
+ * LAST x-forwarded-for entry, which is the one our own proxy appended. The first entry is whatever
+ * the client sent, so trusting it would let anyone dodge the limits with a fake value each time.
+ */
 export async function clientIp() {
   const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "local";
+  const realIp = h.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+  const forwarded = h
+    .get("x-forwarded-for")
+    ?.split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return forwarded?.at(-1) || "local";
 }
 
 /** Returns true if this request is allowed; false once `limit` hits within `windowMs`. */

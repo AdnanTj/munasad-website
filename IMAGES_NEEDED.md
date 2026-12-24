@@ -6,128 +6,128 @@ The site currently shows branded placeholders. To use a real photo, save it **wi
 
 **0 of 66** images are still placeholders.
 
-| Type | Recommended size |
-| --- | --- |
-| hero | landscape, at least 1920×1080 |
-| product | landscape 4:3, at least 800×600 |
-| portrait | portrait 4:5, at least 600×750, head & shoulders |
-| certificate | clear scan, A4 portrait |
+| Type        | Recommended size                                 |
+| ----------- | ------------------------------------------------ |
+| hero        | landscape, at least 1920×1080                    |
+| product     | landscape 4:3, at least 800×600                  |
+| portrait    | portrait 4:5, at least 600×750, head & shoulders |
+| certificate | clear scan, A4 portrait                          |
 
 Project photos are **not** listed here — they are uploaded from the admin panel.
 Disabled divisions (Real Estate) are not listed until their content is ready.
 
 ## Site pages
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | Home hero | `public/images/home/hero.jpg` | hero |
-| ✅ supplied | About hero | `public/images/about/hero.jpg` | hero |
-| ✅ supplied | About — who we are | `public/images/about/story.jpg` | product |
-| ✅ supplied | Projects hero | `public/images/projects/hero.jpg` | hero |
-| ✅ supplied | Contact hero | `public/images/contact/hero.jpg` | hero |
+| Status      | Image              | File                              | Type    |
+| ----------- | ------------------ | --------------------------------- | ------- |
+| ✅ supplied | Home hero          | `public/images/home/hero.jpg`     | hero    |
+| ✅ supplied | About hero         | `public/images/about/hero.jpg`    | hero    |
+| ✅ supplied | About — who we are | `public/images/about/story.jpg`   | product |
+| ✅ supplied | Projects hero      | `public/images/projects/hero.jpg` | hero    |
+| ✅ supplied | Contact hero       | `public/images/contact/hero.jpg`  | hero    |
 
 ## Import & Export
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | Import & Export | `public/images/divisions/import-export/hero.jpg` | hero |
-| ✅ supplied | Consumer goods | `public/images/divisions/import-export/consumer-goods.jpg` | product |
-| ✅ supplied | Containerised freight | `public/images/divisions/import-export/containers.jpg` | product |
-| ✅ supplied | Agricultural commodities | `public/images/divisions/import-export/commodities.jpg` | product |
-| ✅ supplied | General merchandise | `public/images/divisions/import-export/merchandise.jpg` | product |
+| Status      | Image                    | File                                                       | Type    |
+| ----------- | ------------------------ | ---------------------------------------------------------- | ------- |
+| ✅ supplied | Import & Export          | `public/images/divisions/import-export/hero.jpg`           | hero    |
+| ✅ supplied | Consumer goods           | `public/images/divisions/import-export/consumer-goods.jpg` | product |
+| ✅ supplied | Containerised freight    | `public/images/divisions/import-export/containers.jpg`     | product |
+| ✅ supplied | Agricultural commodities | `public/images/divisions/import-export/commodities.jpg`    | product |
+| ✅ supplied | General merchandise      | `public/images/divisions/import-export/merchandise.jpg`    | product |
 
 ## Wholesale & Distribution
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | Wholesale & Distribution | `public/images/divisions/wholesale-distribution/hero.jpg` | hero |
-| ✅ supplied | Nescafé & cappuccino (sachets, jars, multipacks) | `public/images/divisions/wholesale-distribution/nescafe.jpg` | product |
-| ✅ supplied | Coffee mixes | `public/images/divisions/wholesale-distribution/coffee-mixes.jpg` | product |
-| ✅ supplied | Tea — black, green & flavoured (e.g. Lipton) | `public/images/divisions/wholesale-distribution/tea.jpg` | product |
-| ✅ supplied | Instant milk powder | `public/images/divisions/wholesale-distribution/milk-powder.jpg` | product |
-| ✅ supplied | Chocolates & confectionery | `public/images/divisions/wholesale-distribution/chocolates.jpg` | product |
-| ✅ supplied | Pasta | `public/images/divisions/wholesale-distribution/pasta.jpg` | product |
-| ✅ supplied | Kitchenware — cookware sets, pots, utensils | `public/images/divisions/wholesale-distribution/kitchenware.jpg` | product |
-| ✅ supplied | Furniture | `public/images/divisions/wholesale-distribution/furniture.jpg` | product |
-| ✅ supplied | Rugs & carpets | `public/images/divisions/wholesale-distribution/rugs.jpg` | product |
-| ✅ supplied | General merchandise | `public/images/divisions/wholesale-distribution/general-merchandise.jpg` | product |
+| Status      | Image                                            | File                                                                     | Type    |
+| ----------- | ------------------------------------------------ | ------------------------------------------------------------------------ | ------- |
+| ✅ supplied | Wholesale & Distribution                         | `public/images/divisions/wholesale-distribution/hero.jpg`                | hero    |
+| ✅ supplied | Nescafé & cappuccino (sachets, jars, multipacks) | `public/images/divisions/wholesale-distribution/nescafe.jpg`             | product |
+| ✅ supplied | Coffee mixes                                     | `public/images/divisions/wholesale-distribution/coffee-mixes.jpg`        | product |
+| ✅ supplied | Tea — black, green & flavoured (e.g. Lipton)     | `public/images/divisions/wholesale-distribution/tea.jpg`                 | product |
+| ✅ supplied | Instant milk powder                              | `public/images/divisions/wholesale-distribution/milk-powder.jpg`         | product |
+| ✅ supplied | Chocolates & confectionery                       | `public/images/divisions/wholesale-distribution/chocolates.jpg`          | product |
+| ✅ supplied | Pasta                                            | `public/images/divisions/wholesale-distribution/pasta.jpg`               | product |
+| ✅ supplied | Kitchenware — cookware sets, pots, utensils      | `public/images/divisions/wholesale-distribution/kitchenware.jpg`         | product |
+| ✅ supplied | Furniture                                        | `public/images/divisions/wholesale-distribution/furniture.jpg`           | product |
+| ✅ supplied | Rugs & carpets                                   | `public/images/divisions/wholesale-distribution/rugs.jpg`                | product |
+| ✅ supplied | General merchandise                              | `public/images/divisions/wholesale-distribution/general-merchandise.jpg` | product |
 
 ## Agriculture
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | Agriculture | `public/images/divisions/agriculture/hero.jpg` | hero |
-| ✅ supplied | Gum Arabic | `public/images/divisions/agriculture/gum-arabic.jpg` | product |
-| ✅ supplied | Cashew Nut | `public/images/divisions/agriculture/cashew.jpg` | product |
-| ✅ supplied | Shea Nut | `public/images/divisions/agriculture/shea-nut.jpg` | product |
-| ✅ supplied | Ginger | `public/images/divisions/agriculture/ginger.jpg` | product |
-| ✅ supplied | Tiger Nut | `public/images/divisions/agriculture/tiger-nut.jpg` | product |
-| ✅ supplied | Hibiscus Flower | `public/images/divisions/agriculture/hibiscus.jpg` | product |
-| ✅ supplied | Chilli Pepper | `public/images/divisions/agriculture/chilli-pepper.jpg` | product |
-| ✅ supplied | Rice | `public/images/divisions/agriculture/rice.jpg` | product |
-| ✅ supplied | Stone Flower | `public/images/divisions/agriculture/stone-flower.jpg` | product |
-| ✅ supplied | Sesame Seeds | `public/images/divisions/agriculture/sesame.jpg` | product |
-| ✅ supplied | Groundnut | `public/images/divisions/agriculture/groundnut.jpg` | product |
+| Status      | Image            | File                                                       | Type    |
+| ----------- | ---------------- | ---------------------------------------------------------- | ------- |
+| ✅ supplied | Agriculture      | `public/images/divisions/agriculture/hero.jpg`             | hero    |
+| ✅ supplied | Gum Arabic       | `public/images/divisions/agriculture/gum-arabic.jpg`       | product |
+| ✅ supplied | Cashew Nut       | `public/images/divisions/agriculture/cashew.jpg`           | product |
+| ✅ supplied | Shea Nut         | `public/images/divisions/agriculture/shea-nut.jpg`         | product |
+| ✅ supplied | Ginger           | `public/images/divisions/agriculture/ginger.jpg`           | product |
+| ✅ supplied | Tiger Nut        | `public/images/divisions/agriculture/tiger-nut.jpg`        | product |
+| ✅ supplied | Hibiscus Flower  | `public/images/divisions/agriculture/hibiscus.jpg`         | product |
+| ✅ supplied | Chilli Pepper    | `public/images/divisions/agriculture/chilli-pepper.jpg`    | product |
+| ✅ supplied | Rice             | `public/images/divisions/agriculture/rice.jpg`             | product |
+| ✅ supplied | Stone Flower     | `public/images/divisions/agriculture/stone-flower.jpg`     | product |
+| ✅ supplied | Sesame Seeds     | `public/images/divisions/agriculture/sesame.jpg`           | product |
+| ✅ supplied | Groundnut        | `public/images/divisions/agriculture/groundnut.jpg`        | product |
 | ✅ supplied | Black-Eyed Beans | `public/images/divisions/agriculture/black-eyed-beans.jpg` | product |
-| ✅ supplied | Soya Beans | `public/images/divisions/agriculture/soya-beans.jpg` | product |
+| ✅ supplied | Soya Beans       | `public/images/divisions/agriculture/soya-beans.jpg`       | product |
 
 ## Accessories
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | Accessories | `public/images/divisions/accessories/hero.jpg` | hero |
-| ✅ supplied | Chargers & cables | `public/images/divisions/accessories/chargers.jpg` | product |
-| ✅ supplied | Cases & screen protectors | `public/images/divisions/accessories/cases.jpg` | product |
-| ✅ supplied | Power banks | `public/images/divisions/accessories/power-banks.jpg` | product |
-| ✅ supplied | Earbuds & headphones | `public/images/divisions/accessories/earbuds.jpg` | product |
-| ✅ supplied | Bluetooth speakers | `public/images/divisions/accessories/speakers.jpg` | product |
-| ✅ supplied | Watches | `public/images/divisions/accessories/watches.jpg` | product |
-| ✅ supplied | Shoes | `public/images/divisions/accessories/shoes.jpg` | product |
-| ✅ supplied | Bags | `public/images/divisions/accessories/bags.jpg` | product |
+| Status      | Image                     | File                                                  | Type    |
+| ----------- | ------------------------- | ----------------------------------------------------- | ------- |
+| ✅ supplied | Accessories               | `public/images/divisions/accessories/hero.jpg`        | hero    |
+| ✅ supplied | Chargers & cables         | `public/images/divisions/accessories/chargers.jpg`    | product |
+| ✅ supplied | Cases & screen protectors | `public/images/divisions/accessories/cases.jpg`       | product |
+| ✅ supplied | Power banks               | `public/images/divisions/accessories/power-banks.jpg` | product |
+| ✅ supplied | Earbuds & headphones      | `public/images/divisions/accessories/earbuds.jpg`     | product |
+| ✅ supplied | Bluetooth speakers        | `public/images/divisions/accessories/speakers.jpg`    | product |
+| ✅ supplied | Watches                   | `public/images/divisions/accessories/watches.jpg`     | product |
+| ✅ supplied | Shoes                     | `public/images/divisions/accessories/shoes.jpg`       | product |
+| ✅ supplied | Bags                      | `public/images/divisions/accessories/bags.jpg`        | product |
 
 ## Construction
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | Construction | `public/images/divisions/construction/hero.jpg` | hero |
-| ✅ supplied | Aluminium roofing sheets | `public/images/divisions/construction/roofing-aluminium.jpg` | product |
+| Status      | Image                       | File                                                            | Type    |
+| ----------- | --------------------------- | --------------------------------------------------------------- | ------- |
+| ✅ supplied | Construction                | `public/images/divisions/construction/hero.jpg`                 | hero    |
+| ✅ supplied | Aluminium roofing sheets    | `public/images/divisions/construction/roofing-aluminium.jpg`    | product |
 | ✅ supplied | Stone-coated roofing sheets | `public/images/divisions/construction/roofing-stone-coated.jpg` | product |
-| ✅ supplied | Long-span roofing sheets | `public/images/divisions/construction/roofing-long-span.jpg` | product |
+| ✅ supplied | Long-span roofing sheets    | `public/images/divisions/construction/roofing-long-span.jpg`    | product |
 
 ## Mining
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | Mining | `public/images/divisions/mining/hero.jpg` | hero |
+| Status      | Image                    | File                                              | Type    |
+| ----------- | ------------------------ | ------------------------------------------------- | ------- |
+| ✅ supplied | Mining                   | `public/images/divisions/mining/hero.jpg`         | hero    |
 | ✅ supplied | Access road construction | `public/images/divisions/mining/access-roads.jpg` | product |
-| ✅ supplied | Earthworks | `public/images/divisions/mining/earthworks.jpg` | product |
-| ✅ supplied | Site survey | `public/images/divisions/mining/survey.jpg` | product |
-| ✅ supplied | Camp facilities | `public/images/divisions/mining/camp.jpg` | product |
+| ✅ supplied | Earthworks               | `public/images/divisions/mining/earthworks.jpg`   | product |
+| ✅ supplied | Site survey              | `public/images/divisions/mining/survey.jpg`       | product |
+| ✅ supplied | Camp facilities          | `public/images/divisions/mining/camp.jpg`         | product |
 
 ## Solar & Energy
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | Solar & Energy | `public/images/divisions/solar/hero.jpg` | hero |
-| ✅ supplied | Solar panels | `public/images/divisions/solar/panels.jpg` | product |
-| ✅ supplied | Inverters | `public/images/divisions/solar/inverters.jpg` | product |
-| ✅ supplied | Batteries | `public/images/divisions/solar/batteries.jpg` | product |
-| ✅ supplied | Charge controllers | `public/images/divisions/solar/charge-controllers.jpg` | product |
-| ✅ supplied | Solar street lights | `public/images/divisions/solar/street-lights.jpg` | product |
+| Status      | Image               | File                                                   | Type    |
+| ----------- | ------------------- | ------------------------------------------------------ | ------- |
+| ✅ supplied | Solar & Energy      | `public/images/divisions/solar/hero.jpg`               | hero    |
+| ✅ supplied | Solar panels        | `public/images/divisions/solar/panels.jpg`             | product |
+| ✅ supplied | Inverters           | `public/images/divisions/solar/inverters.jpg`          | product |
+| ✅ supplied | Batteries           | `public/images/divisions/solar/batteries.jpg`          | product |
+| ✅ supplied | Charge controllers  | `public/images/divisions/solar/charge-controllers.jpg` | product |
+| ✅ supplied | Solar street lights | `public/images/divisions/solar/street-lights.jpg`      | product |
 
 ## Leadership
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | Alhaji Abubakar Mijinyawa — Chairman | `public/images/leadership/abubakar-mijinyawa.jpg` | portrait |
-| ✅ supplied | Sadiq Hamisu Shariff — Director | `public/images/leadership/sadiq-hamisu-shariff.jpg` | portrait |
-| ✅ supplied | Nassir Mamman Nassir — Director | `public/images/leadership/nassir-mamman-nassir.jpg` | portrait |
-| ✅ supplied | Sadiq Mamman Nassir — Director | `public/images/leadership/sadiq-mamman-nassir.jpg` | portrait |
-| ✅ supplied | Kabir Mamman Nassir — Director | `public/images/leadership/kabir-mamman-nassir.jpg` | portrait |
+| Status      | Image                                | File                                                | Type     |
+| ----------- | ------------------------------------ | --------------------------------------------------- | -------- |
+| ✅ supplied | Alhaji Abubakar Mijinyawa — Chairman | `public/images/leadership/abubakar-mijinyawa.jpg`   | portrait |
+| ✅ supplied | Sadiq Hamisu Shariff — Director      | `public/images/leadership/sadiq-hamisu-shariff.jpg` | portrait |
+| ✅ supplied | Nassir Mamman Nassir — Director      | `public/images/leadership/nassir-mamman-nassir.jpg` | portrait |
+| ✅ supplied | Sadiq Mamman Nassir — Director       | `public/images/leadership/sadiq-mamman-nassir.jpg`  | portrait |
+| ✅ supplied | Kabir Mamman Nassir — Director       | `public/images/leadership/kabir-mamman-nassir.jpg`  | portrait |
 
 ## Certificates
 
-| Status | Image | File | Type |
-| --- | --- | --- | --- |
-| ✅ supplied | CAC Certificate of Incorporation | `public/images/certificates/cac-certificate.jpg` | certificate |
-| ✅ supplied | Tax Clearance Certificate (NRS) | `public/images/certificates/firs-tax-clearance.jpg` | certificate |
+| Status      | Image                            | File                                                | Type        |
+| ----------- | -------------------------------- | --------------------------------------------------- | ----------- |
+| ✅ supplied | CAC Certificate of Incorporation | `public/images/certificates/cac-certificate.jpg`    | certificate |
+| ✅ supplied | Tax Clearance Certificate (NRS)  | `public/images/certificates/firs-tax-clearance.jpg` | certificate |

@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { db } from "@/lib/db";
 import { getEnabledDivisions } from "@/content/divisions";
 
@@ -105,8 +106,11 @@ export async function getPublishedProjects(division?: string): Promise<ProjectSu
   });
 }
 
-/** A single published project, or null if it doesn't exist / is unpublished. */
-export async function getProjectBySlug(slug: string): Promise<ProjectDetail | null> {
+/**
+ * A single published project, or null if it doesn't exist / is unpublished.
+ * Wrapped in cache() because generateMetadata and the page both ask for it in the same request.
+ */
+export const getProjectBySlug = cache(async (slug: string): Promise<ProjectDetail | null> => {
   return safely("getProjectBySlug", null, async () => {
     const p = await db.project.findFirst({
       where: { ...visibleWhere(), slug },
@@ -120,4 +124,4 @@ export async function getProjectBySlug(slug: string): Promise<ProjectDetail | nu
     if (!p) return null;
     return { ...p, cover: p.images[0] ?? null };
   });
-}
+});

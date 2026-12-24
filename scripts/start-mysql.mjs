@@ -21,11 +21,17 @@ if (await isListening()) {
   process.exit(0);
 }
 if (!existsSync(mysqld)) {
-  console.error(`MySQL not found at ${mysqld}. Install it or point DATABASE_URL at another server.`);
+  console.error(
+    `MySQL not found at ${mysqld}. Install it or point DATABASE_URL at another server.`,
+  );
   process.exit(1);
 }
 
-spawn(mysqld, [`--defaults-file=${ini}`], { detached: true, stdio: "ignore", windowsHide: true }).unref();
+spawn(mysqld, [`--defaults-file=${ini}`], {
+  detached: true,
+  stdio: "ignore",
+  windowsHide: true,
+}).unref();
 
 for (let i = 0; i < 30; i++) {
   await new Promise((r) => setTimeout(r, 1000));

@@ -16,8 +16,12 @@ export const quoteSchema = z.object({
     .trim()
     .min(10, "Please tell us a little more (at least 10 characters).")
     .max(3000, "Message is too long (3,000 characters max)."),
-  /** Honeypot — real visitors never see or fill this. */
-  website: z.string().max(0).optional(),
+  /**
+   * Honeypot — real visitors never see or fill this. Deliberately NOT rejected here: the server
+   * action checks it and fakes success, so bots don't retry and an autofilled field can't
+   * silently block a real visitor's submit.
+   */
+  website: z.string().max(500).optional(),
 });
 
 export type QuoteInput = z.infer<typeof quoteSchema>;
