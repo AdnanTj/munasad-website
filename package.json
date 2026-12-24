@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma migrate deploy && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -16,7 +16,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
-    "db:start": "node scripts/start-mysql.mjs"
+    "db:start": "node scripts/start-mysql.mjs",
+    "build:app": "next build"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.8",
@@ -27,6 +28,7 @@
     "jose": "^6.2.18",
     "lucide-react": "^1.77.0",
     "next": "^16.4.6",
+    "prisma": "^7.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
@@ -44,7 +46,6 @@
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "prisma": "^7.10.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   }
